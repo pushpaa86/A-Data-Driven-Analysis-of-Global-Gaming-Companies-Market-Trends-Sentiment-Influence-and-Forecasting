@@ -1,162 +1,57 @@
-# 🎮 Gaming Sentiment, Engagement & Dominance Analysis (Python Project)
+# A Data-Driven Analysis of Global Gaming Companies: Market Trends, Sentiment Influence and Forecasting
 
-This project analyses **50 popular video games** using **Python**, performing sentiment extraction, monthly aggregation, forecasting (AR1 & ARX), and dominance scoring.  
-It also includes company-level insights and forecasting comparisons.
+MSc Data Science and Analytics dissertation project (University of Hertfordshire, 2026). Dissertation mark: 76% (Distinction).
 
----
+**Interactive version:** https://pushpaa86.github.io (open the project card to explore the charts, rankings and forecasts without leaving the page).
 
-## 📂 **Repository Contents**
+## What this project asks
 
-The repository contains sentiment scripts, scrapers, forecasting models, dominance analysis, and output figures.
+Do player reviews help explain how dominant a game is, and can review sentiment improve forecasts of a game's monthly active users?
 
-### **Python Scripts**
-- `aggregate_monthly_sentiment_allgames.py`
-- `append_cod_pubg_reviews_fixed.py`
-- `baldures_gate3_steam_scraper.py`
-- `calculate_sentiment_score.py`
-- `company analysis.py`
-- `company_and_game_summary.py`
-- `company_sentiment_dominance_analysis.py`
-- `elden_ring_scraper.py`
-- `favourite — sentiment.py`
-- `AR1_RMSE vs ARX_RMSE.py`
+## Short answers
 
-### **Data / Text**
-- `selected 50 games.txt`
+- **Dominance ranking.** The Witcher 3 ranks first overall (0.893), then Elden Ring (0.882), Minecraft (0.820), Valorant (0.818) and Call of Duty: Warzone (0.810). The top nine games are the same in 2023, 2024 and 2025.
+- **Sentiment vs users.** Across the 40 games with usable sentiment, 22 correlations are negative and 18 positive. 34 of 40 sit within ±0.15 of zero, and only 2 are statistically significant (Football Manager r = -0.43, p = 0.008; Super Mario r = +0.34, p = 0.043). Lag-1 correlations (last month's sentiment against this month's users) are not significant for any game.
+- **Forecasting (test year 2025).** Holt's linear trend model had the lowest RMSE in all 5 games tested. Adding sentiment to an AR(1) model (ARX) was tested on Minecraft only and did not help (RMSE 2.79 against 1.73 for AR(1)).
 
-### **Images Used in Analysis**
-- `Dominance_Top5_trends_FIXED.png`
-- `Top10_Dominance_overall.png`
-- `hist_sentiment_users_r.png`
-- `elden_ring_manual_forecast.png`
-- `minecraft_manual_forecast.png`
-- `the_witcher_3_manual_forecast.png`
-- `valorant_manual_forecast.png`
+| Game | AR(1) RMSE | ARX RMSE | Holt RMSE |
+|---|---|---|---|
+| The Witcher 3 | 0.55 | not run | 0.30 |
+| Elden Ring | 0.08 | not run | 0.04 |
+| Minecraft | 1.73 | 2.79 | 0.74 |
+| Valorant | 0.58 | not run | 0.18 |
+| Call of Duty: Warzone | 0.59 | not run | 0.43 |
 
----
+## How the data was built
 
-## 🛠 **Project Workflow**
+1. **Collection.** Player reviews were collected for 60 to 61 games, mainly from Steam (store API) and Google Play, with one Metacritic attempt. Many games do not have 10,000 reviews, so the 50 games with the most reviews were selected for the study. The scrapers are in the repository root.
+2. **Scale.** The processing log counts 1,038,270 reviews across 61 game files (about 1 million). Most files are capped at 10,000 rows. See `data/aggregation_log.csv`.
+3. **Sentiment.** Each review gets a score from 1 to 10, using Play Store or Steam ratings where they exist and a keyword and emoji rule (`calculate_sentiment_score.py`) otherwise. Scores are averaged per game per month (`aggregate_monthly_sentiment_allgames.py`).
+4. **Dominance score.** Four min-max scaled parts with equal weights of 0.25: user rating, sentiment, monthly active users and IP strength (`dominance_score_calculation.py`).
+5. **Analysis.** Per-game correlations, company-level summaries and forecasts (`users_correlation_table.py`, `company_analysis.py`, `manual_forecast_pipeline.py`).
+6. **Forecasting.** Models are trained on data up to Dec 2024 and tested on Jan to Dec 2025: AR(1), ARX (AR(1) plus sentiment) and Holt's linear trend.
 
-1. **Scraping & Review Collection**
-   - Scripts such as  
-     `elden_ring_scraper.py`,  
-     `baldures_gate3_steam_scraper.py`,  
-     `append_cod_pubg_reviews_fixed.py`  
-   collect Steam & Google Play reviews.
+## Repository map
 
-2. **Sentiment Processing**
-   - `calculate_sentiment_score.py`  
-     Computes sentiment using:
-     - Keywords  
-     - Emojis  
-     - Punctuation  
-     - User score (if available)
+| Where | What |
+|---|---|
+| `data/` | The result files: monthly sentiment, dominance tables, correlations, forecast outputs, processing log |
+| Root `*.py` | Review scrapers, sentiment scoring, aggregation, dominance, correlation, company analysis and forecasting scripts |
+| `checks/` | Scripts used to check which games had reviews and that the final list of 50 lined up with the master list |
+| Root `*.png` | Charts from the analysis (Top 10 dominance, Top 5 trends, correlation histogram, forecast charts) |
+| `selected 50 games.txt` | The 50 games used in the study |
 
-3. **Monthly Sentiment Aggregation**
-   - `aggregate_monthly_sentiment_allgames.py`  
-     → Produces monthly `avg_sentiment` + `review_count` per game.
+## Limits and honest notes
 
-4. **Dominance Score Calculation**
-   - Done inside:  
-     `company_and_game_summary.py`  
-     `company analysis.py`  
-     `company_sentiment_dominance_analysis.py`  
-   - Uses normalized Revenue, Sentiment, Users, IP Strength.
+- **Real user numbers exist only for January** of 2023, 2024 and 2025. Other months were filled in, so dominance is flat between Januaries. Treat "dominance over time" as indicative only.
+- **20 of 60 games** have one constant sentiment value for all 36 months, so they are left out of the correlations. Five games have unreadable review dates (the 1970-01 rows come from missing timestamps).
+- **ARX was tested on Minecraft only.** It uses the real sentiment of each test month, which is more favourable than a true forecast, and it still did not beat Holt.
+- **Holt's smoothing settings** were chosen by searching for the lowest RMSE on the test year itself, so its advantage is probably somewhat optimistic.
+- Company-level correlations with dominance are close to 1 because sentiment is one of the four parts of the dominance score, so they are not independent evidence.
+- A few game files appear to be duplicates of each other. Some review sources (for example World of Warcraft) returned no usable data.
+- The scripts use local Windows paths (`C:\Disertation\...`). Change these before running them.
+- The raw review files are not included because of their size.
 
-5. **Forecasting**
-   - Manual forecasting outputs:
-     - AR(1)  
-     - ARX (Sentiment + IP Strength)  
+## Tools
 
-6. **Company-Level Insights**
-   - Correlation of sentiment ↔ users  
-   - Dominance by company  
-   - Top titles by long-term performance  
-
----
-
-## 📸 **Project Visualizations**
-
-### **1. Top 5 Dominance Trends**
-![Dominance Trends](Dominance_Top5_trends_FIXED.png)
-
-### **2. Top 10 Games by Dominance**
-![Top 10 Dominance](Top10_Dominance_overall.png)
-
-### **3. Sentiment vs User Correlation Distribution**
-![Histogram Sentiment vs Users](hist_sentiment_users_r.png)
-
-### **4. Forecasting Examples**
-#### Elden Ring  
-![Elden Ring Forecast](elden_ring_manual_forecast.png)
-
-#### Minecraft  
-![Minecraft Forecast](minecraft_manual_forecast.png)
-
-#### The Witcher 3  
-![Witcher 3 Forecast](the_witcher_3_manual_forecast.png)
-
-#### Valorant  
-![Valorant Forecast](valorant_manual_forecast.png)
-
----
-
-## 📊 **Repository Structure (Tree)**
-
-```
-Gaming-Project/
-│── aggregate_monthly_sentiment_allgames.py
-│── append_cod_pubg_reviews_fixed.py
-│── baldures_gate3_steam_scraper.py
-│── calculate_sentiment_score.py
-│── company analysis.py
-│── company_and_game_summary.py
-│── company_sentiment_dominance_analysis.py
-│── elden_ring_scraper.py
-│── favourite — sentiment.py
-│── AR1_RMSE vs ARX_RMSE.py
-│── selected 50 games.txt
-│── Dominance_Top5_trends_FIXED.png
-│── Top10_Dominance_overall.png
-│── hist_sentiment_users_r.png
-│── elden_ring_manual_forecast.png
-│── minecraft_manual_forecast.png
-│── the_witcher_3_manual_forecast.png
-│── valorant_manual_forecast.png
-│── README.md
-```
-
----
-
-## ▶️ **How to Run**
-
-### **1. Aggregate Sentiment**
-```bash
-python aggregate_monthly_sentiment_allgames.py
-```
-
-### **2. Calculate Game/Company Metrics**
-```bash
-python company_and_game_summary.py
-python company analysis.py
-```
-
-### **3. Run Dominance & Correlation Study**
-```bash
-python company_sentiment_dominance_analysis.py
-```
-
-### **4. Run Forecast Comparison**
-```bash
-python "AR1_RMSE vs ARX_RMSE.py"
-```
-
----
-
-## 👩‍💻 **Developer**
-
-**Pushpanjali Mamidakula**  
-📌 Gaming Analytics | Python | Data Science  
-📎 LinkedIn: *(https://www.linkedin.com/in/pushpanjali-mamidakula-160083220/)*
-
-
+Python (pandas, NumPy, SciPy, matplotlib, requests, google-play-scraper).
