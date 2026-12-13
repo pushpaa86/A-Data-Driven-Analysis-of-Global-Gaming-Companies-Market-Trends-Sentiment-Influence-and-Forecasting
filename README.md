@@ -39,6 +39,10 @@ Do player reviews help explain how dominant a game is, and can review sentiment 
 | Root `*.py` | Review scrapers, sentiment scoring, aggregation, dominance, correlation, company analysis and forecasting scripts |
 | `checks/` | Scripts used to check which games had reviews and that the final list of 50 lined up with the master list |
 | Root `*.png` | Charts from the analysis (Top 10 dominance, Top 5 trends, correlation histogram, forecast charts) |
+| `create_final_50_reviews.py`, `compare_reviews.py`, `process_reviews.py` | Combine the per-game files into the final 50-game review file and check them against the master list |
+| `resident_evil_reviews_steam.py` | Steam scraper for Resident Evil 4 Remake |
+| `create_games30_dataset.py` | Builds the 30-game metadata table (users, rating, revenue, IP strength) with a fixed random seed. See the limits below |
+| `data/review_progress_summary.csv` | Collection progress per game |
 | `selected 50 games.txt` | The 50 games used in the study |
 
 ## Large Steam review file
@@ -47,15 +51,16 @@ A large Steam reviews file is stored on Google Drive because it is too big for G
 
 ## Limits and honest notes
 
-- **Real user numbers exist only for January** of 2023, 2024 and 2025. Other months were filled in, so dominance is flat between Januaries. Treat "dominance over time" as indicative only.
+- **Game metadata is not collected data.** Monthly active users, user rating, revenue and IP strength come from a prepared master table, not from the scrapers. For the games covered by `create_games30_dataset.py` (30 games, including Minecraft and 8 Ball Pool) these values are produced by that script with a fixed random seed, so they are modelled placeholders rather than measured figures. For the other games the table has user numbers for January of 2023, 2024 and 2025 only, and the months between were filled in. Because rating, users and IP strength make up three of the four parts of the dominance score, treat dominance, and forecasts of user numbers, as illustrative. The review sentiment is the real, collected part.
 - **Short review history.** Because most scrapers stopped at the newest 10,000 reviews, many games cover only a few months of 2025. The median game has about 5 months of real sentiment data out of the 36 months from Jan 2023 to Dec 2025, and only about 10 games have 30 or more. Monthly sentiment and forecasts are therefore indicative for most games.
 - **20 of 60 games** have one constant sentiment value across the 36 months, so they are left out of the correlations. Five games have unreadable review dates (the 1970-01 rows come from missing timestamps).
 - **ARX was tested on Minecraft only.** It uses the real sentiment of each test month, which is more favourable than a true forecast, and it still did not beat Holt.
 - **Holt's smoothing settings** were chosen by searching for the lowest RMSE on the test year itself, so its advantage is probably somewhat optimistic.
 - Company-level correlations with dominance are close to 1 because sentiment is one of the four parts of the dominance score, so they are not independent evidence.
-- A few game files appear to be duplicates of each other. Some review sources (for example World of Warcraft) returned no usable data.
+- **Games with no review data.** Valorant, Fortnite and World of Warcraft are not on Steam, and their Play Store files came back empty. Tekken 3, Up Beat and Zombie Fight share one identical file (Tekken 3 reviews), the Line Rider file contains Batman reviews, and Football Manager (15 rows) and Elden Ring (180 rows) have very little. Results for these games should not be relied on.
+- **Forecasts.** Witcher 3, Elden Ring, Valorant and CoD Warzone have no monthly review counts in the final monthly table, so their AR(1) and Holt forecasts rest on the few real January user figures, not on review sentiment.
 - The scripts use local Windows paths (`C:\Disertation\...`). Change these before running them.
-- The raw review files are not included because of their size.
+- The raw per-game review files are not included because of their size and because they contain public reviewer names.
 
 ## Tools
 
