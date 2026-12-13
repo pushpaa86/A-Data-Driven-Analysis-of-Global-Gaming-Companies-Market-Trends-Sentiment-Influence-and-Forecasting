@@ -1,0 +1,65 @@
+file,size_bytes,status,rows_processed
+8 ball pool.csv,851214,aggregated,10000
+Asphalt 9 Legends.csv,1115432,aggregated,10000
+BGMI.csv,852600,aggregated,10000
+Baldur's Gate 3.csv,2115575,aggregated,10000
+Batman.csv,116249,aggregated,498
+Brawl Stars.csv,1313989,aggregated,10000
+Bubble Shoot.csv,980923,aggregated,10000
+CS2.csv,108346,aggregated,300
+Call Of Duty.csv,31185705,aggregated,264429
+Candy Crush Saga.csv,721893,aggregated,10000
+Cyberpunk 2077.csv,2499894,aggregated,10019
+Dead Trigger 2.csv,1061210,aggregated,10000
+Doctordriving.csv,754265,aggregated,10000
+EA Sports FC Mobile.csv,927402,aggregated,10000
+Elden Ring.csv,41371,aggregated,180
+FIFA  EA Sports FC 25.csv,927197,aggregated,10000
+Fortnite.csv,30,empty_or_too_small,0
+Free Fire.csv,830294,aggregated,10000
+Grand Theft Auto.csv,957259,aggregated,10000
+Hill Climb Racing 2.csv,1149964,aggregated,10000
+Ludo.csv,17386485,aggregated,216494
+Plants Vs Zombies.csv,1301358,aggregated,10000
+PokÃÂ©mon GO.csv,1886102,aggregated,10000
+Rainbow Six Siege.csv,184210,aggregated,600
+Red Dead Redemption 2.csv,1692115,aggregated,10000
+Royal Match.csv,1181288,aggregated,5000
+Shadow Fight.csv,5438690,aggregated,10000
+Stumble Guys.csv,1032920,aggregated,10000
+Super Mario.csv,702593,aggregated,6225
+Tekken 3.csv,5854,aggregated,61
+The Witcher 3.csv,2288445,aggregated,10000
+among us.csv,1423639,aggregated,10000
+angry birds.csv,5434200,aggregated,45174
+apex legends.csv,1634850,aggregated,13861
+call of duty warzone.csv,1464484,aggregated,10000
+chess.csv,980923,aggregated,10000
+clash mini.csv,226460,aggregated,1281
+clash of clans.csv,927048,aggregated,10000
+clash royale.csv,1024358,aggregated,10000
+criminal case.csv,638076,aggregated,6152
+fallout.csv,139106,aggregated,300
+football manager.csv,1287,aggregated,15
+genshin impact.csv,1577571,aggregated,10000
+honor of kings.csv,1181114,aggregated,10000
+league of legends.csv,1733876,aggregated,10000
+line rider.csv,39166,aggregated,100
+minecraft.csv,1150243,aggregated,10000
+mobile_legends_bang_bang_reviews_global_fast.csv,1247021,aggregated,10000
+monopoly go.csv,1199179,aggregated,10000
+need for speed.csv,1058689,aggregated,10000
+new state.csv,1195751,aggregated,10000
+pubg mobile.csv,7659371,aggregated,85500
+resident evil.csv,302514,aggregated,1258
+roblox.csv,1098242,aggregated,10000
+rocket league.csv,91441,aggregated,394
+subway surfers.csv,922375,aggregated,10000
+sudoku.csv,1309774,aggregated,10000
+temple run.csv,842857,aggregated,10000
+the jungle book.csv,31411,aggregated,307
+truck simulator.csv,691406,aggregated,10000
+up beat.csv,5854,aggregated,61
+valorant.csv,5,empty_or_too_small,0
+world of warcraft.csv,5,empty_or_too_small,0
+zombie fight.csv,5854,aggregated,61
