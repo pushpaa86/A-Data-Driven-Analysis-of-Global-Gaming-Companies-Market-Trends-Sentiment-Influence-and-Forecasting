@@ -41,6 +41,10 @@ Do player reviews help explain how dominant a game is, and can review sentiment 
 | Root `*.png` | Charts from the analysis (Top 10 dominance, Top 5 trends, correlation histogram, forecast charts) |
 | `selected 50 games.txt` | The 50 games used in the study |
 
+## Large Steam review file
+
+A large Steam reviews file is stored on Google Drive because it is too big for GitHub: [steam_reviews_date_processed.csv](https://drive.google.com/file/d/1LW8gO_eWrTvocssEsrJeCMldLS2TjpVu/view) (about 5.4 GB, 21,747,371 reviews, 315 games, columns: game name, review text, timestamp, month). Dates were converted with `process_steam_timestamps.py`. Games that are not on Steam (Valorant, Fortnite, World of Warcraft) are not in it. The study's per-game results use the per-game review files described above.
+
 ## Limits and honest notes
 
 - **Real user numbers exist only for January** of 2023, 2024 and 2025. Other months were filled in, so dominance is flat between Januaries. Treat "dominance over time" as indicative only.
